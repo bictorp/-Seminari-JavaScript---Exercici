@@ -8,12 +8,28 @@
 fetch('https://jsonplaceholder.typicode.com/users/')
   .then(response => response.json())
   .then(users => {
-      // YOUR CODE STARTS HERE
-      console.log("--- Processed Users ---");
+
       // 1. Filter even IDs
-      // 2. Map to clean objects {id, name, city}
-      // 3. Add Guest User at the start using Spread (...)
+      const evenUsers = users.filter(user => user.id % 2 === 0);
       
+      // 2. Map to clean objects
+      const cleanUsers = evenUsers.map(({ id, name, address: { city } }) => {
+          return { id, name, city };
+      });
+
+      // 3. Add Guest User
+      const guest = { id: 0, name: "Guest User", city: "Unknown" };
+      const finalUsers = [guest, ...cleanUsers];
+
+      // 4. Reduce to count total characters
+      const totalChars = finalUsers.reduce((acc, user) => {
+          return acc + user.name.length;
+      }, 0);
+
+      
+      console.log("--- Processed Users ---");
+      console.log(finalUsers);
+
       console.log("--- Statistics ---");
-      // 4. Reduce to count total characters in names
+      console.log(`Total characters in names: ${totalChars}`);
   });
